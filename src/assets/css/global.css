@@ -1,0 +1,1629 @@
+/* ========================================
+   IDENTIDADE VISUAL
+======================================== */
+
+:root {
+  --green: #344e41;
+  --dark-green: #263d32;
+  --terracotta: #ad674c;
+  --yellow: #d9b66f;
+  --cream: #f5f1e8;
+  --white: #fffefa;
+  --text: #292b27;
+  --muted: #6e7169;
+  --line: #dedbd2;
+
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
+
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--white);
+
+  scroll-behavior: smooth;
+}
+
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+p {
+  margin: 0 0 18px;
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible,
+.carousel:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 5px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 12px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  max-width: 1280px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  margin: auto;
+  padding: 20px 35px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--green);
+
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.brand-symbol {
+  display: grid;
+  grid-template-columns: repeat(2, 12px);
+  grid-template-rows: repeat(2, 12px);
+  gap: 3px;
+
+  transform: rotate(-8deg);
+}
+
+.brand-symbol span {
+  background: var(--green);
+  border-radius: 2px;
+}
+
+.brand-symbol span:nth-child(2) {
+  background: var(--terracotta);
+}
+
+.brand-symbol span:nth-child(3) {
+  background: var(--yellow);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.header-nav a {
+  position: relative;
+
+  padding: 5px 0;
+
+  color: var(--text);
+  font-size: 14px;
+
+  transition: color 0.2s;
+}
+
+.header-nav a::after {
+  content: '';
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 1px;
+
+  background: var(--green);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.2s;
+}
+
+.header-nav a:hover {
+  color: var(--green);
+}
+
+.header-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+
+/* ========================================
+   APRESENTAÇÃO INICIAL
+======================================== */
+
+.hero {
+  overflow: hidden;
+
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-container {
+  max-width: 1220px;
+  min-height: 490px;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 60px;
+
+  margin: auto;
+  padding: 65px 35px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  display: block;
+  margin-bottom: 22px;
+
+  color: var(--green);
+
+  font-size: 13px;
+  letter-spacing: 0.6px;
+}
+
+.hero h1 {
+  max-width: 750px;
+
+  margin-bottom: 25px;
+
+  font-size: clamp(38px, 4.6vw, 64px);
+  letter-spacing: -1.6px;
+}
+
+.hero h1 em {
+  display: block;
+
+  color: var(--green);
+  font-weight: 400;
+}
+
+.hero p {
+  max-width: 580px;
+
+  margin-bottom: 30px;
+
+  color: #5c6057;
+
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.primary,
+.secondary,
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 45px;
+
+  padding: 12px 22px;
+
+  border: 1px solid var(--green);
+  border-radius: 5px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.primary,
+.download-button {
+  background: var(--green);
+  color: var(--white);
+}
+
+.primary:hover,
+.download-button:hover {
+  background: var(--dark-green);
+  border-color: var(--dark-green);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--green);
+}
+
+.secondary:hover {
+  background: var(--cream);
+}
+
+.primary span {
+  margin-left: 10px;
+}
+
+.download-button svg {
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   ELEMENTOS DECORATIVOS DO TABULEIRO
+======================================== */
+
+.hero-decoration {
+  position: relative;
+
+  width: 100%;
+  max-width: 400px;
+
+  aspect-ratio: 1;
+
+  margin: auto;
+
+  pointer-events: none;
+}
+
+.board-pattern {
+  position: absolute;
+  inset: 8%;
+
+  background: conic-gradient(
+    #d9d1bc 25%,
+    #f8f5ec 0 50%,
+    #d9d1bc 0 75%,
+    #f8f5ec 0
+  );
+
+  background-size: 25% 25%;
+
+  border: 6px solid var(--green);
+  border-radius: 6px;
+
+  transform: rotate(9deg);
+
+  box-shadow: 5px 8px 15px #292b2712;
+}
+
+.board-card {
+  position: absolute;
+
+  width: 30%;
+  height: 44%;
+
+  display: grid;
+  place-items: center;
+
+  border: 5px solid #f8f5ec;
+  border-radius: 8px;
+
+  box-shadow: 3px 5px 8px #292b2725;
+}
+
+.card-one {
+  top: 5%;
+  left: 8%;
+
+  background: var(--terracotta);
+
+  transform: rotate(-16deg);
+}
+
+.card-two {
+  top: 15%;
+  left: 30%;
+
+  background: var(--green);
+
+  transform: rotate(13deg);
+}
+
+.card-diamond {
+  width: 35%;
+
+  aspect-ratio: 1;
+
+  background: var(--cream);
+
+  transform: rotate(45deg);
+}
+
+.card-circle {
+  width: 42%;
+
+  aspect-ratio: 1;
+
+  border: 3px solid var(--cream);
+  border-radius: 50%;
+}
+
+
+/* DADO */
+
+.board-dice {
+  position: absolute;
+  bottom: 8%;
+  left: 12%;
+
+  width: 28%;
+  aspect-ratio: 1;
+
+  background: var(--white);
+
+  border: 1px solid #d0cabd;
+  border-radius: 15px;
+
+  transform: rotate(-12deg);
+
+  box-shadow: 3px 6px 8px #292b2725;
+}
+
+.board-dice span {
+  position: absolute;
+
+  width: 15%;
+  height: 15%;
+
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.board-dice span:nth-child(1) {
+  top: 17%;
+  left: 17%;
+}
+
+.board-dice span:nth-child(2) {
+  top: 17%;
+  right: 17%;
+}
+
+.board-dice span:nth-child(3) {
+  top: 42.5%;
+  left: 42.5%;
+}
+
+.board-dice span:nth-child(4) {
+  bottom: 17%;
+  left: 17%;
+}
+
+.board-dice span:nth-child(5) {
+  bottom: 17%;
+  right: 17%;
+}
+
+
+/* FICHAS */
+
+.board-token {
+  position: absolute;
+
+  width: 22%;
+  aspect-ratio: 1;
+
+  border: 3px solid #ffffff40;
+  border-radius: 50%;
+
+  box-shadow: 3px 5px 8px #292b2725;
+}
+
+.board-token::after {
+  content: '';
+
+  position: absolute;
+  inset: 14%;
+
+  border: 1px solid #292b2745;
+  border-radius: 50%;
+}
+
+.token-one {
+  right: 6%;
+  bottom: 20%;
+
+  background: var(--yellow);
+}
+
+.token-two {
+  right: 23%;
+  bottom: 5%;
+
+  background: var(--terracotta);
+}
+
+
+/* ========================================
+   CONTEÚDO DA CARTILHA
+======================================== */
+
+.content-container {
+  max-width: 940px;
+
+  margin: auto;
+  padding: 35px 35px 70px;
+}
+
+.content-section {
+  padding: 40px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.content-section:last-child {
+  padding-bottom: 10px;
+  border-bottom: 0;
+}
+
+.content-section h2 {
+  margin-bottom: 24px;
+
+  color: var(--green);
+
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.5px;
+}
+
+.content-section p {
+  color: var(--text);
+
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.content-section > p:last-child {
+  margin-bottom: 0;
+}
+
+.content-section a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
+/* ========================================
+   PILARES DO PENSAMENTO COMPUTACIONAL
+======================================== */
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+
+  gap: 30px;
+
+  margin: 35px 0;
+}
+
+.pillar-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  padding: 24px 0;
+
+  border-top: 2px solid var(--green);
+}
+
+.pillar-card:nth-child(2) {
+  border-top-color: var(--terracotta);
+}
+
+.pillar-card:nth-child(3) {
+  border-top-color: var(--yellow);
+}
+
+.pillar-card:nth-child(4) {
+  border-top-color: #869787;
+}
+
+.pillar-number {
+  flex-shrink: 0;
+
+  color: var(--green);
+
+  font-family: var(--font-heading);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.pillar-card:nth-child(2) .pillar-number {
+  color: var(--terracotta);
+}
+
+.pillar-card h3 {
+  margin-bottom: 10px;
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pillar-card p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+
+/* ========================================
+   OBSERVAÇÕES E LISTAS
+======================================== */
+
+.callout {
+  margin: 25px 0 5px;
+  padding: 20px 25px;
+
+  background: var(--cream);
+
+  border-left: 3px solid var(--terracotta);
+}
+
+.callout p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.steps {
+  margin: 15px 0;
+  padding-left: 22px;
+}
+
+.steps li {
+  margin-bottom: 10px;
+  padding-left: 5px;
+}
+
+.steps li::marker {
+  color: var(--green);
+}
+
+.steps li:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ========================================
+   CATÁLOGO DE JOGOS
+======================================== */
+
+.catalog-section {
+  padding: 65px 35px 75px;
+
+  background: var(--cream);
+
+  border-top: 1px solid var(--line);
+}
+
+.catalog-container {
+  max-width: 1210px;
+  margin: auto;
+}
+
+.catalog-container > h2 {
+  margin-bottom: 15px;
+
+  color: var(--green);
+
+  font-size: clamp(32px, 4vw, 46px);
+}
+
+.catalog-description {
+  max-width: 680px;
+
+  color: var(--muted);
+  font-size: 16px;
+}
+
+
+/* ========================================
+   CARROSSEL
+======================================== */
+
+.carousel-wrapper {
+  margin-top: 30px;
+}
+
+.catalog-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 20px;
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-controls button {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  background: transparent;
+  color: var(--green);
+
+  border: 1px solid #b7bcb2;
+  border-radius: 50%;
+
+  font-size: 20px;
+  line-height: 1;
+
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.carousel-controls button:hover:not(:disabled) {
+  background: var(--green);
+  color: var(--white);
+}
+
+.carousel {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+
+  padding: 3px 0 20px;
+
+  overflow-x: auto;
+
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #a8b0a3 #e4e0d5;
+}
+
+.carousel::-webkit-scrollbar {
+  height: 5px;
+}
+
+.carousel::-webkit-scrollbar-thumb {
+  background: #a8b0a3;
+  border-radius: 5px;
+}
+
+
+/* ========================================
+   CARDS DOS JOGOS
+======================================== */
+
+.game-card {
+  flex: 0 0 calc((100% - 60px) / 4);
+
+  min-width: 220px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: var(--white);
+  color: var(--text);
+
+  border: 1px solid var(--line);
+  border-radius: 6px;
+
+  scroll-snap-align: start;
+
+  transition: border-color 0.2s;
+}
+
+.game-card:hover,
+.game-card:focus-visible {
+  border-color: var(--green);
+}
+
+.card-image {
+  position: relative;
+
+  aspect-ratio: 1;
+
+  overflow: hidden;
+
+  background: #ebe8df;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+
+  padding: 15px;
+
+  object-fit: contain;
+
+  transition: transform 0.3s;
+}
+
+.game-card:hover .card-image img {
+  transform: scale(1.04);
+}
+
+.card-meta {
+  flex: 1;
+
+  min-height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 15px 18px;
+
+  border-top: 1px solid var(--line);
+}
+
+.card-meta h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.card-meta span {
+  color: var(--green);
+  font-size: 21px;
+}
+
+
+/* ========================================
+   RESUMO AO PASSAR O MOUSE
+======================================== */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 22px;
+
+  background: #263d32f5;
+  color: var(--white);
+
+  opacity: 0;
+  visibility: hidden;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+
+.overlay p {
+  margin: auto 0;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.game-card:hover .overlay,
+.game-card:focus-visible .overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-summary {
+  display: none;
+}
+
+
+/* ========================================
+   PÁGINA INDIVIDUAL DO JOGO
+======================================== */
+
+.game-page {
+  background: var(--white);
+}
+
+.breadcrumb {
+  max-width: 1100px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin: 30px auto 0;
+  padding: 0 30px;
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.player-aid {
+  max-width: 1100px;
+
+  margin: auto;
+  padding: 35px 30px 50px;
+}
+
+.player-aid-header {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 320px)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 55px;
+
+  padding-bottom: 45px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.game-cover {
+  width: 100%;
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 22px;
+
+  background: var(--cream);
+
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.game-cover img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.game-information {
+  min-width: 0;
+}
+
+.game-information h1 {
+  margin-bottom: 25px;
+
+  color: var(--green);
+
+  font-size: clamp(36px, 5vw, 58px);
+  letter-spacing: -1px;
+}
+
+.game-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+
+  margin-bottom: 25px;
+  padding: 16px 0;
+
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stat {
+  min-width: 90px;
+}
+
+.stat small {
+  display: block;
+
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.game-description {
+  margin-bottom: 0;
+
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+
+/* ========================================
+   PLAYER AID ILUSTRADO
+======================================== */
+
+.player-aid-preview {
+  margin: 45px 0 0;
+  padding-bottom: 35px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin-bottom: 25px;
+}
+
+.preview-heading h2 {
+  margin-bottom: 8px;
+
+  color: var(--green);
+
+  font-size: 34px;
+}
+
+.preview-heading p {
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.preview-heading .download-button {
+  flex-shrink: 0;
+}
+
+.player-aid-image {
+  display: block;
+
+  padding: 15px;
+
+  background: var(--cream);
+
+  border: 1px solid var(--line);
+  border-radius: 6px;
+
+  cursor: zoom-in;
+}
+
+.player-aid-image img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  margin: auto;
+
+  object-fit: contain;
+
+  border-radius: 2px;
+}
+
+.image-caption {
+  margin: 12px 0 0;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* ========================================
+   PLAYER AID INDISPONÍVEL
+======================================== */
+
+.player-aid-unavailable {
+  margin-top: 35px;
+  padding: 20px 25px;
+
+  background: var(--cream);
+
+  border-left: 3px solid var(--terracotta);
+}
+
+.player-aid-unavailable h3 {
+  margin-bottom: 6px;
+
+  color: var(--green);
+  font-size: 17px;
+}
+
+.player-aid-unavailable p {
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* ========================================
+   REGRAS ESCRITAS DO JOGO
+======================================== */
+
+.aid-title {
+  margin: 45px 0 25px;
+}
+
+.aid-title h2 {
+  color: var(--green);
+
+  font-size: 36px;
+}
+
+.aid-grid {
+  display: block;
+
+  max-width: 900px;
+}
+
+.aid-card {
+  padding: 25px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.aid-card:first-child {
+  padding-top: 5px;
+}
+
+.aid-card:last-child {
+  border-bottom: 0;
+}
+
+.aid-card h3 {
+  margin-bottom: 16px;
+
+  color: var(--green);
+
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.aid-card p,
+.aid-card li {
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.aid-card p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ========================================
+   NAVEGAÇÃO ENTRE JOGOS
+======================================== */
+
+.page-nav {
+  max-width: 1100px;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin: 0 auto 60px;
+  padding: 0 30px;
+}
+
+.page-nav a {
+  flex: 1;
+  min-width: 0;
+
+  padding: 16px 18px;
+
+  background: var(--white);
+
+  border: 1px solid var(--line);
+  border-radius: 5px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.page-nav a:hover {
+  background: var(--cream);
+  border-color: var(--green);
+}
+
+.page-nav small {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  font-weight: 400;
+}
+
+
+/* ========================================
+   PÁGINA NÃO ENCONTRADA
+======================================== */
+
+.not-found {
+  min-height: 65vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px 25px;
+
+  text-align: center;
+}
+
+.not-found-icon {
+  display: none;
+}
+
+.not-found h1 {
+  margin-bottom: 20px;
+
+  color: var(--green);
+  font-size: 40px;
+}
+
+.not-found p {
+  margin-bottom: 25px;
+
+  color: var(--muted);
+}
+
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+.site-footer {
+  background: var(--dark-green);
+  color: var(--white);
+}
+
+.footer-container {
+  max-width: 1210px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 50px;
+
+  margin: auto;
+  padding: 40px 35px;
+}
+
+.footer-brand {
+  max-width: 500px;
+}
+
+.footer-brand h2 {
+  margin-bottom: 15px;
+
+  font-family: var(--font-body);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.footer-brand p {
+  margin-bottom: 8px;
+
+  color: #d8dfd8;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: #d8dfd8;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding: 16px 25px;
+
+  border-top: 1px solid #ffffff18;
+
+  color: #bac8bd;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE — TABLETS
+======================================== */
+
+@media (max-width: 1050px) {
+  .header-inner {
+    gap: 20px;
+    padding: 18px 25px;
+  }
+
+  .header-nav {
+    gap: 17px;
+  }
+
+  .header-nav a {
+    font-size: 13px;
+  }
+
+  .hero-container {
+    min-height: 430px;
+    gap: 35px;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+  }
+
+  .game-card {
+    flex-basis: calc((100% - 40px) / 3);
+  }
+
+  .player-aid-header {
+    grid-template-columns:
+      minmax(0, 260px)
+      minmax(0, 1fr);
+
+    gap: 35px;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVIDADE — CELULARES
+======================================== */
+
+@media (max-width: 760px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    padding: 15px 22px;
+  }
+
+  .header-nav {
+    width: 100%;
+
+    gap: 18px;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+  }
+
+  .header-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header-nav a {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .hero-container {
+    min-height: auto;
+
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    padding: 45px 25px 30px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 7vw, 48px);
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .hero-decoration {
+    max-width: 270px;
+  }
+
+  .content-container {
+    padding: 15px 25px 40px;
+  }
+
+  .content-section {
+    padding: 30px 0;
+  }
+
+  .content-section h2 {
+    font-size: 27px;
+  }
+
+  .content-section p {
+    font-size: 15px;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .pillar-card {
+    padding: 20px 0;
+  }
+
+  .pillar-card p {
+    font-size: 14px;
+  }
+
+  .catalog-section {
+    padding: 40px 25px;
+  }
+
+  .game-card {
+    flex-basis: 55%;
+    min-width: 200px;
+  }
+
+  .breadcrumb {
+    padding: 0 25px;
+  }
+
+  .player-aid {
+    padding: 25px 25px 40px;
+  }
+
+  .player-aid-header {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+    padding-bottom: 30px;
+  }
+
+  .game-cover {
+    max-width: 320px;
+    margin: auto;
+  }
+
+  .game-information h1 {
+    font-size: 40px;
+  }
+
+  .preview-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .player-aid-image {
+    padding: 6px;
+  }
+
+  .page-nav {
+    flex-wrap: wrap;
+    padding: 0 25px;
+  }
+
+  .page-nav a {
+    min-width: 130px;
+  }
+
+  .footer-container {
+    flex-wrap: wrap;
+
+    gap: 25px;
+
+    padding: 35px 25px;
+  }
+}
+
+@media (max-width: 450px) {
+  .hero-decoration {
+    max-width: 230px;
+  }
+
+  .hero-container {
+    padding: 35px 22px;
+  }
+
+  .hero h1 {
+    font-size: 37px;
+  }
+
+  .header-nav {
+    gap: 15px;
+  }
+
+  .header-nav a {
+    font-size: 12px;
+  }
+
+  .content-container {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .game-card {
+    flex-basis: 80%;
+  }
+
+  .catalog-tools {
+    font-size: 12px;
+  }
+
+  .game-stats {
+    gap: 20px;
+  }
+
+  .preview-heading .download-button {
+    width: 100%;
+  }
+
+  .preview-heading h2 {
+    font-size: 29px;
+  }
+
+  .aid-title h2 {
+    font-size: 30px;
+  }
+
+  .page-nav a {
+    flex-basis: 100%;
+  }
+}
+
+
+/* ========================================
+   DISPOSITIVOS SEM MOUSE
+======================================== */
+
+@media (hover: none) {
+  .overlay {
+    display: none;
+  }
+
+  .mobile-summary {
+    display: block;
+
+    margin: 0;
+    padding: 0 18px 18px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
